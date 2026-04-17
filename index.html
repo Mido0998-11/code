@@ -1,54 +1,374 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wizzy Sovereign | Linker</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root { --primary: #000; --gold: #ffd700; --cyan: #00f2ff; --bg: #0a0a0a; }
-        body { background: var(--bg); color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .card { background: #151515; padding: 30px; border-radius: 20px; border: 1px solid rgba(255,215,0,0.3); width: 90%; max-width: 400px; text-align: center; box-shadow: 0 0 20px rgba(0,242,255,0.1); }
-        .logo { font-size: 50px; color: var(--gold); margin-bottom: 15px; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
-        h1 { color: var(--gold); margin: 0; font-size: 24px; }
-        p { color: #aaa; font-size: 14px; }
-        input { width: 100%; padding: 12px; margin: 20px 0; border-radius: 10px; border: 1px solid #333; background: #000; color: #fff; text-align: center; font-size: 16px; }
-        button { width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(90deg, var(--gold), #ffec8b); color: #000; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        button:hover { transform: scale(1.02); box-shadow: 0 0 15px var(--gold); }
-        #codeDisplay { margin-top: 20px; padding: 15px; border: 1px dashed var(--cyan); border-radius: 10px; color: var(--cyan); font-weight: bold; display: none; }
-        .footer { margin-top: 25px; font-size: 10px; color: #555; border-top: 1px solid #222; padding-top: 10px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wizzy Sovereign - WhatsApp Linker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #000000; /* أسود ملكي */
+      --secondary-color: #ffd700; /* ذهبي إمبراطوري */
+      --accent-color: #00f2ff; /* سياني نيون للتقنية */
+      --text-color: #ffffff;
+      --background-color: #0a0a0a;
+      --hover-color: #1a1a1a;
+      --border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--background-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      background-image: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      background: #111;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.1);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--secondary-color), #b8860b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      color: #000;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--secondary-color);
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 20px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .social-icons a {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .social-icons a.youtube { background: #FF0000; }
+    .social-icons a.telegram { background: #0088cc; }
+    .social-icons a.whatsapp { background: #25D366; }
+    .social-icons a.github { background: #333; }
+
+    .social-icons a:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .toggle-container {
+      display: flex;
+      background: #000;
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .toggle-option {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-option.active {
+      background: var(--secondary-color);
+      color: #000;
+    }
+
+    .toggle-option:not(.active) {
+      color: #777;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: right;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--secondary-color);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #333;
+      border-radius: 12px;
+      background: #000;
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+    }
+
+    .generate-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, var(--secondary-color), #ffec8b);
+      border: none;
+      border-radius: 12px;
+      color: #000;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .generate-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .code-display {
+      background: #000;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .qr-display {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .qr-image {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      background: #222;
+      border: 1px solid #444;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .copy-btn:hover { background: #333; border-color: var(--secondary-color); }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 11px;
+      color: #555;
+      border-top: 1px solid #222;
+      padding-top: 15px;
+    }
+
+    .loading i {
+      font-size: 28px;
+      color: var(--secondary-color);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
-    <div class="card">
-        <div class="logo"><i class="fas fa-crown"></i></div>
-        <h1>Wizzy Sovereign</h1>
-        <p>نظام ربط واتساب السيادي</p>
-        <input type="text" id="number" placeholder="249XXXXXXXXX">
-        <button onclick="getCode()">توليد الكود الملكي</button>
-        <div id="loading" style="display:none; margin: 15px;"><i class="fas fa-spinner fa-spin"></i></div>
-        <div id="codeDisplay"></div>
-        <div class="footer">
-            © 2026 Wizzy Sovereign System | الإمبراطور ويزي<br>تم التطوير بواسطة محمد عادل
-        </div>
+  <div class="container">
+    <div class="header">
+      <div class="logo"><i class="fas fa-crown"></i></div>
+      <h1 class="title">Wizzy Sovereign</h1>
+      <p class="subtitle">نظام ربط واتساب السيادي</p>
+      <div class="social-icons">
+        <a href="https://t.me/wizzy_123_bot" target="_blank" class="telegram"><i class="fab fa-telegram-plane"></i></a>
+        <a href="https://wa.me/249XXXXXXXXX" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://github.com/Mido0998-11" target="_blank" class="github"><i class="fab fa-github"></i></a>
+      </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
-    <script>
-        async function getCode() {
-            const num = document.getElementById('number').value;
-            const display = document.getElementById('codeDisplay');
-            const loader = document.getElementById('loading');
-            if(!num) return alert("أدخل الرقم يا ملك!");
-            loader.style.display = 'block';
-            display.style.display = 'none';
-            try {
-                const res = await axios.get(`/pair?number=${num}`);
-                display.innerText = res.data.code;
-                display.style.display = 'block';
-            } catch (e) {
-                alert("فشل جلب الكود، حاول مجدداً");
-            } finally { loader.style.display = 'none'; }
+
+    <div class="toggle-container">
+      <div class="toggle-option active" data-mode="pair">كود الربط</div>
+      <div class="toggle-option" data-mode="qr">رمز QR</div>
+    </div>
+
+    <div class="input-group" id="inputGroup">
+      <label class="input-label">أدخل رقم الواتساب مع مفتاح الدولة</label>
+      <input type="text" id="mobileNumber" class="input-field" placeholder="249XXXXXXXXX">
+    </div>
+
+    <button class="generate-btn" id="submit">
+      <i class="fas fa-key"></i> توليد الكود الملكي
+    </button>
+
+    <div class="loading" id="loading" style="display:none; text-align:center; margin-bottom:15px;">
+      <i class="fas fa-spinner"></i>
+    </div>
+
+    <div class="code-display" id="codeDisplay">سيظهر الكود هنا...</div>
+
+    <div class="qr-display" id="qrDisplay">
+      <img id="qrImage" class="qr-image" src="" alt="QR Code">
+    </div>
+
+    <button class="copy-btn" id="copy" onclick="copyCode()">
+      <i class="fas fa-copy"></i> نسخ الكود
+    </button>
+
+    <div class="footer">
+      <p>© 2026 Wizzy Sovereign System | الإمبراطور ويزي</p>
+      <p style="margin-top:5px; color:var(--secondary-color)">تم التطوير بواسطة محمد عادل</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+  <script>
+    let currentMode = 'pair';
+
+    document.querySelectorAll('.toggle-option').forEach(option => {
+      option.addEventListener('click', function() {
+        const mode = this.dataset.mode;
+        if (mode === currentMode) return;
+        document.querySelectorAll('.toggle-option').forEach(opt => opt.classList.remove('active'));
+        this.classList.add('active');
+        currentMode = mode;
+        const submitBtn = document.getElementById('submit');
+        const inputGroup = document.getElementById('inputGroup');
+        if (mode === 'pair') {
+          submitBtn.innerHTML = '<i class="fas fa-key"></i> توليد الكود الملكي';
+          submitBtn.style.display = 'block';
+          inputGroup.style.display = 'block';
+          document.getElementById('qrDisplay').style.display = 'none';
+          document.getElementById('codeDisplay').style.display = 'flex';
+        } else {
+          submitBtn.style.display = 'none';
+          inputGroup.style.display = 'none';
+          generateQRCode();
         }
-    </script>
+      });
+    });
+
+    async function generateQRCode() {
+      const codeDisplay = document.getElementById("codeDisplay");
+      const qrDisplay = document.getElementById("qrDisplay");
+      const loading = document.getElementById("loading");
+      loading.style.display = "block";
+      codeDisplay.style.display = 'none';
+      try {
+        const response = await axios('/qr');
+        if (response.data.qr) {
+          document.getElementById('qrImage').src = response.data.qr;
+          qrDisplay.style.display = 'block';
+        }
+      } catch (error) {
+        codeDisplay.innerText = 'فشل توليد رمز QR';
+        codeDisplay.style.display = 'flex';
+      } finally { loading.style.display = "none"; }
+    }
+
+    document.getElementById("submit").addEventListener("click", async () => {
+      const num = document.getElementById("mobileNumber").value.trim();
+      const codeDisplay = document.getElementById("codeDisplay");
+      const loading = document.getElementById("loading");
+      if (!num) return alert("أدخل الرقم يا ملك!");
+      loading.style.display = "block";
+      codeDisplay.style.display = 'none';
+      try {
+        const res = await axios(`/pair?number=${num.replace(/[^0-9]/g, "")}`);
+        codeDisplay.innerText = res.data.code || "غير متاح";
+        codeDisplay.style.display = 'flex';
+      } catch (error) {
+        codeDisplay.innerText = 'خطأ في النظام';
+        codeDisplay.style.display = 'flex';
+      } finally { loading.style.display = "none"; }
+    });
+
+    function copyCode() {
+      const text = document.getElementById("codeDisplay").innerText;
+      if (text.includes("...")) return;
+      navigator.clipboard.writeText(text);
+      alert("تم النسخ بنجاح!");
+    }
+  </script>
 </body>
 </html>
