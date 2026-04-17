@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizzy Sovereign | Linker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #000; --gold: #ffd700; --cyan: #00f2ff; --bg: #0a0a0a; }
+        body { background: var(--bg); color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: #151515; padding: 30px; border-radius: 20px; border: 1px solid rgba(255,215,0,0.3); width: 90%; max-width: 400px; text-align: center; box-shadow: 0 0 20px rgba(0,242,255,0.1); }
+        .logo { font-size: 50px; color: var(--gold); margin-bottom: 15px; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        h1 { color: var(--gold); margin: 0; font-size: 24px; }
+        p { color: #aaa; font-size: 14px; }
+        input { width: 100%; padding: 12px; margin: 20px 0; border-radius: 10px; border: 1px solid #333; background: #000; color: #fff; text-align: center; font-size: 16px; }
+        button { width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(90deg, var(--gold), #ffec8b); color: #000; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { transform: scale(1.02); box-shadow: 0 0 15px var(--gold); }
+        #codeDisplay { margin-top: 20px; padding: 15px; border: 1px dashed var(--cyan); border-radius: 10px; color: var(--cyan); font-weight: bold; display: none; }
+        .footer { margin-top: 25px; font-size: 10px; color: #555; border-top: 1px solid #222; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo"><i class="fas fa-crown"></i></div>
+        <h1>Wizzy Sovereign</h1>
+        <p>نظام ربط واتساب السيادي</p>
+        <input type="text" id="number" placeholder="249XXXXXXXXX">
+        <button onclick="getCode()">توليد الكود الملكي</button>
+        <div id="loading" style="display:none; margin: 15px;"><i class="fas fa-spinner fa-spin"></i></div>
+        <div id="codeDisplay"></div>
+        <div class="footer">
+            © 2026 Wizzy Sovereign System | الإمبراطور ويزي<br>تم التطوير بواسطة محمد عادل
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+    <script>
+        async function getCode() {
+            const num = document.getElementById('number').value;
+            const display = document.getElementById('codeDisplay');
+            const loader = document.getElementById('loading');
+            if(!num) return alert("أدخل الرقم يا ملك!");
+            loader.style.display = 'block';
+            display.style.display = 'none';
+            try {
+                const res = await axios.get(`/pair?number=${num}`);
+                display.innerText = res.data.code;
+                display.style.display = 'block';
+            } catch (e) {
+                alert("فشل جلب الكود، حاول مجدداً");
+            } finally { loader.style.display = 'none'; }
+        }
+    </script>
+</body>
+</html>
